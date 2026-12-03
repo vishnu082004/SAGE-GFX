@@ -1,9 +1,11 @@
 import express from 'express'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { readFile } from 'node:fs/promises'
 import careersHandler from './api/careers.js'
 import contactHandler from './api/contact.js'
 import { isAllowedRequestOrigin } from './api/request-security.js'
+import { applyRouteMetadata } from './route-metadata.js'
 
 const app = express()
 const port = Number(process.env.PORT) || 3000
@@ -58,9 +60,32 @@ app.all('/api/contact', contactHandler)
 app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }))
 
 app.use(express.static(distDirectory, { index: false, maxAge: process.env.NODE_ENV === 'production' ? '1y' : 0 }))
+app.get(['/about', '/about-us'], (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'about.html'), (error) => { if (error) next(error) })
+})
+app.get('/services', (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'services.html'), (error) => { if (error) next(error) })
+})
+app.get(['/our-projects', '/portfolio'], (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'projects.html'), (error) => { if (error) next(error) })
+})
+app.get('/case-studies', (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'case-studies.html'), (error) => { if (error) next(error) })
+})
+app.get('/careers', (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'careers.html'), (error) => { if (error) next(error) })
+})
+app.get('/blog', (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'blog.html'), (error) => { if (error) next(error) })
+})
+app.get(['/contact', '/contact-us'], (req, res, next) => {
+  res.sendFile(path.join(distDirectory, 'contact.html'), (error) => { if (error) next(error) })
+})
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ success: false, message: 'API route not found.' })
-  res.sendFile(path.join(distDirectory, 'index.html'), (error) => { if (error) next(error) })
+  readFile(path.join(distDirectory, 'index.html'), 'utf8')
+    .then((html) => res.type('html').send(applyRouteMetadata(html, req.path)))
+    .catch(next)
 })
 
 app.use((error, _req, res, _next) => {

@@ -1,0 +1,144 @@
+/* Light theme presentation for the whiteboard Home hero and dark-text logo. */
+html.light-theme .navbar .navbar-logo {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(18, 30, 52, .12);
+}
+
+html.light-theme .navbar .navbar-logo .navbar-brand-image {
+  width: 145px;
+  max-height: 88px;
+}
+
+html.light-theme .home-page .sage-hero {
+  min-height: clamp(560px, calc(100svh - 74px), 820px);
+  background: #07101b;
+}
+
+html.light-theme .home-page .sage-hero-boy-wrap,
+html.light-theme .home-page .sage-hero-boy-wrap.is-intro,
+html.light-theme .home-page .sage-hero-boy-wrap:not(.is-intro) {
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none !important;
+  background: #07101b;
+}
+
+html.light-theme .home-page .sage-hero-boy-wrap::after,
+html.light-theme .home-page .sage-hero-boy-wrap.is-intro::after,
+html.light-theme .home-page .sage-hero-boy-wrap:not(.is-intro)::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(4, 9, 18, .86) 0%, rgba(4, 9, 18, .68) 38%, rgba(4, 9, 18, .22) 100%), linear-gradient(0deg, rgba(4, 9, 18, .42), rgba(4, 9, 18, .12));
+}
+
+html.light-theme .home-page .sage-hero-boy-wrap video,
+html.light-theme .home-page .sage-hero-boy-wrap.is-intro video,
+html.light-theme .home-page .sage-hero-boy-wrap:not(.is-intro) video {
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  opacity: .88 !important;
+  filter: brightness(.84) saturate(.9) contrast(1.04) !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+html.light-theme .home-page .sage-hero-inner {
+  z-index: 2 !important;
+  width: min(1320px, 100%);
+}
+
+html.light-theme .home-page .sage-hero-copy {
+  max-width: 740px !important;
+  padding: clamp(20px, 3vw, 38px);
+  border: 1px solid rgba(220, 228, 239, .96);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 24px 70px rgba(18, 30, 52, .2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html.light-theme .home-page .sage-hero h1 .sage-hero-heading-line:not(.sage-hero-heading-accent) {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827;
+  background: none !important;
+}
+
+html.light-theme .home-page .sage-hero-description {
+  max-width: 610px;
+  color: #334155 !important;
+}
+
+/* Match the full-height, open two-column reference in dark mode. */
+@media (min-width: 761px) {
+  html:not(.light-theme) .home-page .sage-hero {
+    height: clamp(620px, calc(100svh - 74px), 780px) !important;
+    min-height: 620px !important;
+    max-height: 780px !important;
+  }
+
+  html:not(.light-theme) .home-page .sage-hero-boy-wrap video {
+    height: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    filter: brightness(1.85) saturate(1.12) contrast(1.05) !important;
+    mix-blend-mode: screen !important;
+  }
+}
+
+@media (max-width: 760px) {
+  html.light-theme .navbar .navbar-logo { padding: 4px 8px; background:#fff; border-color:#dbe3ef; }
+  html.light-theme .navbar .navbar-logo .navbar-brand-image { width: 122px; max-height: 76px; }
+
+  html.light-theme .home-page .sage-hero--mobile-video-intro .sage-hero-copy {
+    visibility: visible !important;
+  }
+
+  html.light-theme .home-page .sage-hero--mobile-video-intro .sage-hero-boy-wrap::after {
+    content: '' !important;
+  }
+
+  html.light-theme .home-page .sage-hero {
+    min-height: min(850px, calc(100svh - 68px));
+    align-items: center;
+  }
+
+  html.light-theme .home-page .sage-hero-inner { padding: 44px 18px 36px !important; }
+  html.light-theme .home-page .sage-hero-copy { padding: 22px 18px !important; }
+  html.light-theme .home-page .sage-hero-description { max-width: 100%; }
+
+}
+
+@media (max-width: 390px) {
+  html.light-theme .navbar .navbar-logo { padding: 3px 6px; }
+  html.light-theme .navbar .navbar-logo .navbar-brand-image { width: 104px; max-height: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.light-theme .home-page .sage-hero-boy-wrap video { animation: none !important; }
+}

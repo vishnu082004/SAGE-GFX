@@ -5,6 +5,7 @@ import { SiGooglesearchconsole, SiSemrush, SiGoogleads, SiMeta, SiGoogleanalytic
 import servicesData from '../data/services'
 import { contactEmail, contactPhone, contactPhoneLink } from '../data/contactInfo'
 import smmAboutImage from '../assets/images/service image 4.webp'
+import smmHeroImage from '../assets/images/a58ffe0f-ad4f-4b92-86de-92cb9806180a.png'
 
 const approach = [
   { title: 'Understand', text: 'We learn about your business, audience, goals, and current challenges before recommending a direction.', Icon: FiTarget },
@@ -108,10 +109,13 @@ function ServiceDetailPage() {
       <section className={`service-detail-hero${isSocialMediaMarketing ? ' service-detail-hero--smm' : ''}${isSearchEngineOptimization ? ' service-detail-hero--seo' : ''}`} style={{ '--service-detail-image': `url("${service.image}")` }}>
         <div className="service-detail-hero-inner">
           {isSocialMediaMarketing ? <>
+            <div className="service-detail-smm-visual">
+              <img src={smmHeroImage} alt="3D smartphone, megaphone, and social engagement icons illustrating social media marketing" fetchPriority="high" />
+            </div>
             <div className="service-detail-smm-copy">
               <p className="service-detail-smm-eyebrow">SOCIAL MEDIA MARKETING THAT HELPS YOUR BRAND PROGRESS</p>
-              <h2 className="service-detail-smm-title"><span className="service-detail-smm-line">Brand Building.<br className="service-detail-smm-mobile-break" /> Connecting with Your Audience.</span><span className="service-detail-smm-title-accent">Growing through Social Media.</span></h2>
-              <p className="service-detail-summary">Through Sage GFX Digital Solutions, we craft a unique social media marketing strategy for you to connect and build a relationship with the right people online. We do this through content creation, scheduling posts, audience engagement, and campaign management ? all helping to ensure your social platform becomes an asset for your brand growth.</p>
+              <h2 className="service-detail-smm-title"><span className="service-detail-smm-line">Brand Building. Connecting<br className="service-detail-smm-title-break" /> with Your Audience.</span><span className="service-detail-smm-title-accent">Growing through Social Media.</span></h2>
+              <p className="service-detail-summary">We build a social media strategy around your audience and goals—from content creation and scheduling to community engagement and campaign management—so every post supports lasting brand growth.</p>
             </div>
           </> : <>
             <Link className="service-detail-back" to="/services"><FiArrowLeft aria-hidden="true" /> All services</Link>

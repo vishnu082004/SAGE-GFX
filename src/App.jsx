@@ -1,4 +1,4 @@
-﻿import { lazy, Suspense, useState, useEffect, useRef } from 'react'
+import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import { FiPhone } from 'react-icons/fi'
 import { FaWhatsapp } from 'react-icons/fa'
@@ -91,6 +91,7 @@ import './styles/service-detail-structure.css'
 import './styles/services-ticker.css'
 import './styles/service-smm-hero.css'
 import './styles/global-typography.css'
+import './styles/navbar-mega-menu-finish.css'
 
 // Helper component to scroll to top on route change (unless hash anchor is present)
 function ScrollToTop() {
@@ -156,15 +157,15 @@ function RouteIntentPreloader() {
 const siteOrigin = 'https://sagegfx.com'
 const defaultShareImage = '/images/hero.webp'
 const pageMetadata = {
-  '/': ['Digital Marketing Agency in Chennai | Sage GFX', 'Sage GFX helps Chennai businesses grow with SEO, social media marketing, web development, branding and performance marketing.'],
-  '/about': ['About Sage GFX | Digital Studio in Chennai', 'Meet Sage GFX, a Chennai digital studio bringing strategy, design and technology together to help businesses grow online.'],
-  '/services': ['Digital Marketing Services in Chennai | Sage GFX', 'Explore SEO, social media, web development, branding, video and digital marketing services from Sage GFX in Chennai.'],
-  '/our-projects': ['Digital Projects & Portfolio | Sage GFX', 'Explore Sage GFX projects across web design, development, branding and digital marketing.'],
+  '/': ['Digital Marketing Agency in Chennai | Sage GFX', 'Sage GFX is a digital marketing agency in Chennai offering SEO, Google Ads, social media marketing, website development and creative solutions to help businesses grow online.'],
+  '/about': ['About Us | Sage GFX Digital Marketing Team in Chennai', 'Get to know more about Sage GFX Digital Solutions, a Chennai-based digital marketing team providing SEO, Google Ads, social media marketing, and web development services.'],
+  '/services': ['Digital Marketing Services in Chennai | Sage GFX', 'Explore digital marketing services in Chennai from Sage GFX. Get SEO, Google Ads, social media marketing, website development and creative solutions for your business.'],
+  '/our-projects': ['Our Projects & Client Work | Sage GFX Digital Solutions', 'Explore Sage GFX projects across digital marketing, SEO, website development, social media and creative design. Discover our work across different industries.'],
   '/clients': ['Our Clients | Sage GFX Digital Studio', 'Meet the businesses and brands that work with Sage GFX on creative, web and digital marketing projects.'],
-  '/case-studies': ['Local SEO Case Study | Siddha Clinic | Sage GFX', 'See how Sage GFX improved local search visibility and helped a Siddha clinic generate more than 60 calls in three months.'],
-  '/careers': ['Careers at Sage GFX | Join Our Studio', 'Explore current opportunities and learn about the people, process and work culture at Sage GFX Digital Studio.'],
-  '/blog': ['Digital Marketing Insights | Sage GFX Journal', 'Read practical ideas from Sage GFX on SEO, branding, web design, social media and growing a business online.'],
-  '/contact': ['Contact Sage GFX | Chennai Digital Studio', 'Contact Sage GFX in Chennai to discuss SEO, design, web development or your next digital marketing project.'],
+  '/case-studies': ['Digital Marketing Case Studies & Results | Sage GFX', 'See how Sage GFX helps businesses improve Google Business Profile visibility, attract more local customers and generate enquiries through local SEO.'],
+  '/careers': ['Careers at Sage GFX | Digital Marketing Jobs in Chennai', 'Explore digital marketing jobs in Chennai at Sage GFX. Join our team, develop your skills and work on projects across SEO, Google Ads, social media and more.'],
+  '/blog': ['Sage GFX Digital Marketing Blog | Growth & Insights', 'Explore the Sage GFX blog for SEO tips, Google Business Profile strategies, digital marketing insights and practical ways to grow your business online.'],
+  '/contact': ['Contact Sage GFX | Digital Marketing Agency in Chennai', 'Contact Sage GFX, a digital marketing agency in Chennai, to discuss SEO, Google Ads, social media marketing and website development for your business.'],
   '/privacy-policy': ['Privacy Policy | Sage GFX', 'Read how Sage GFX collects, uses and protects information shared through this website.'],
   '/terms-of-service': ['Terms of Service | Sage GFX', 'Review the terms that guide project scope, delivery, communication and fees for Sage GFX services.'],
   '/sitemap': ['Sitemap | Sage GFX Digital Studio', 'Browse the pages, services, projects and articles available on the Sage GFX Digital Studio website.'],
@@ -211,7 +212,7 @@ function RouteDocumentTitle() {
         : page?.[0] || 'Page not found | Sage GFX Digital Studio'
     const rawDescription = service?.metaDescription || service?.description || blogArticle?.metaDescription || blogArticle?.summary || page?.[1] || 'The requested page could not be found on the Sage GFX Digital Studio website.'
     const cleanDescription = rawDescription.replace(/\s+/g, ' ').trim()
-    const description = cleanDescription.length <= 160
+    const description = ['/', '/about', '/services', '/our-projects', '/case-studies', '/careers', '/contact'].includes(canonicalPath) || cleanDescription.length <= 160
       ? cleanDescription
       : `${cleanDescription.slice(0, 157).replace(/\s+\S*$/, '')}…`
     const shareImage = blogArticle?.image || service?.image || defaultShareImage
@@ -296,6 +297,24 @@ function RouteLoadingFallback() {
   </div>
 }
 
+function NotFoundOrLegacyHtmlPage() {
+  const location = useLocation()
+  const htmlSuffix = /\.html\/?$/i
+  if (!htmlSuffix.test(location.pathname)) return <NotFoundPage />
+
+  const pathWithoutSuffix = location.pathname.replace(htmlSuffix, '') || '/'
+  const legacyAliases = {
+    '/index': '/',
+    '/about-us': '/about',
+    '/projects': '/our-projects',
+    '/portfolio': '/our-projects',
+    '/contact-us': '/contact',
+  }
+  const destination = legacyAliases[pathWithoutSuffix.toLowerCase()] || pathWithoutSuffix
+
+  return <Navigate replace to={{ pathname: destination, search: location.search, hash: location.hash }} />
+}
+
 function App() {
   const [lightboxImage, setLightboxImage] = useState(null)
   const { pathname } = useLocation()
@@ -336,7 +355,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-of-service" element={<TermsPage />} />
             <Route path="/sitemap" element={<SitemapPage />} />
-            <Route path="*" element={<NotFoundPage />} />
+            <Route path="*" element={<NotFoundOrLegacyHtmlPage />} />
           </Routes>
         </Suspense>
       </main>
@@ -357,4 +376,3 @@ function App() {
 }
 
 export default App
-

@@ -41,7 +41,7 @@ The active pages use the images in `public/images/`. No GLB or GLTF model file i
 
 ## Form submissions
 
-The Contact page, home inquiry forms, and Careers applications submit to FormSubmit and send to `sagegraphics2021@gmail.com`. Text forms use FormSubmit's AJAX endpoint. Career applications open FormSubmit's response in a new tab. FormSubmit may send an activation email the first time; confirm the inbox before expecting submissions to be delivered. These site forms do not require Resend environment variables.
+The Contact page, home inquiry forms, and Careers applications submit through FormSubmit's AJAX endpoint to `sagegraphics2021@gmail.com`. The visitor's email is included as the reply-to address. FormSubmit may send an activation email the first time; confirm it in the destination inbox before expecting submissions to arrive. The Careers form does not require Resend environment variables.
 
 The Express app (`server.js`) serves the Vite build from `dist/`; `GET /health` is available for health checks.
 
@@ -54,6 +54,6 @@ Create a Node.js Web App in Hostinger and deploy the project root (the folder co
 - Output directory: `dist`
 - Start command: `npm start` (entry file: `server.js`)
 
-The server listens on Hostinger's `PORT`; do not set a custom port. The forms send to FormSubmit directly, so no email API keys need to be added to Hostinger for form delivery.
+The server listens on Hostinger's `PORT`; do not set a custom port. No email API keys are required for the website forms.
 
 After deployment, open `https://your-domain/health` and expect `{"status":"ok"}`. Submit each form and confirm delivery in the destination inbox. Hostinger's Node.js app setup supports configuring the build command, output directory, and entry file ([Hostinger deployment guide](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/)).

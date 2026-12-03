@@ -493,6 +493,52 @@
     }
 }
 
+/* Compact centered blog title and breadcrumb, matching the interior page heroes. */
+.blog-page.blog-page .blog-hero {
+    min-height: 325px;
+    align-items: center;
+    background: linear-gradient(108deg, #080b14 0%, #101020 58%, #171025 100%);
+}
+
+.blog-page.blog-page .blog-hero::before,
+.blog-page.blog-page .blog-hero::after {
+    display: none;
+}
+
+.blog-page.blog-page .blog-hero .container {
+    min-height: 325px;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.blog-page.blog-page .blog-hero .page-hero-title {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(3.25rem, 5vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: -.06em;
+}
+
+.blog-page.blog-page .blog-hero .blog-hero-breadcrumb {
+    margin-top: 24px;
+    color: #f4f6fb;
+    font-size: 1rem;
+}
+
+.blog-page.blog-page .blog-hero .blog-hero-breadcrumb a {
+    color: #f4f6fb;
+    text-decoration: none;
+}
+
+@media(max-width:600px) {
+    .blog-page.blog-page .blog-hero,
+    .blog-page.blog-page .blog-hero .container {
+        min-height: 270px;
+    }
+}
+
 /* Shared title-only article hero used by all nine blog details pages. */
 .blog-article-hero {
     display: grid;

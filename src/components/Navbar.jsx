@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { FiMenu, FiX, FiArrowRight, FiChevronDown, FiSearch, FiCpu, FiMessageCircle, FiMapPin, FiShare2, FiCalendar, FiEdit3, FiBarChart2, FiTarget, FiLayout, FiSmartphone, FiTool, FiFilm, FiImage } from 'react-icons/fi'
+import { FiMenu, FiX, FiArrowRight, FiChevronsRight, FiChevronDown, FiSearch, FiCpu, FiMessageCircle, FiMapPin, FiShare2, FiCalendar, FiEdit3, FiBarChart2, FiTarget, FiLayout, FiSmartphone, FiTool, FiFilm, FiImage } from 'react-icons/fi'
 import brandLogo from '../assets/images/sage-gfx-navbar.webp'
 import servicesData from '../data/services'
 
@@ -84,6 +84,11 @@ function Navbar() {
   const [isServicesOpen, setIsServicesOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const location = useLocation()
+
+  useEffect(() => {
+    document.documentElement.classList.remove('light-theme')
+    try { localStorage.setItem('sage-theme', 'dark') } catch {}
+  }, [])
 
   useEffect(() => {
     let frame = 0
@@ -224,9 +229,7 @@ function Navbar() {
 
         {/* Action Button & Hamburger Toggle */}
         <div className="navbar-actions">
-          <Link to="/contact" className="button button-gradient navbar-cta">
-            Get Started <FiArrowRight />
-          </Link>
+          <Link to="/contact" className="navbar-cta" onClick={closeMenu}>GET A QUOTE <FiChevronsRight aria-hidden="true" /></Link>
 
           <button
             type="button"

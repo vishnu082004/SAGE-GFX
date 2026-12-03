@@ -1282,6 +1282,10 @@
   color: #c7f9e4;
 }
 
+.careers-ref-status.is-error {
+  color: #ffb4bd;
+}
+
 .careers-ref-status svg {
   width: 15px;
   height: 15px;
@@ -1570,6 +1574,124 @@
     margin-bottom: 15px;
     border-radius: 16px;
     font-size: 1.08rem;
+  }
+}
+
+/* Use the same icon fields and gradient submit button as the service inquiry form. */
+.careers-page.careers-reference .careers-ref-contact-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(#07132c, #07132c) padding-box, linear-gradient(130deg, #08d8f2, #455fff 55%, #d831df) border-box;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .3), 0 0 22px rgba(9, 167, 235, .14);
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-design-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border: 1px solid rgba(105, 139, 223, .46);
+  border-radius: 13px;
+  background: rgba(4, 10, 28, .68);
+  color: #13d7ed;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field:focus-within {
+  border-color: #14d9ef;
+  box-shadow: 0 0 0 3px rgba(16, 206, 239, .11), 0 0 18px rgba(16, 206, 239, .1);
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field > svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  color: #13d7ed;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field input,
+.careers-page.careers-reference .careers-ref-contact-form .contact-field select,
+.careers-page.careers-reference .careers-ref-contact-form .contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f5f7ff;
+  font: inherit;
+  font-size: .88rem;
+  box-shadow: none;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field input::placeholder,
+.careers-page.careers-reference .careers-ref-contact-form .contact-field textarea::placeholder {
+  color: #c4cee0;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field select {
+  appearance: none;
+  cursor: pointer;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field select option {
+  background: #08132c;
+  color: #fff;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .careers-ref-role-field,
+.careers-page.careers-reference .careers-ref-contact-form .contact-message-field,
+.careers-page.careers-reference .careers-ref-contact-form .contact-submit,
+.careers-page.careers-reference .careers-ref-contact-form .careers-ref-status {
+  grid-column: 1 / -1;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-message-field {
+  align-items: flex-start;
+  min-height: 108px;
+  padding-top: 10px;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-submit {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin: 4px 0 0;
+  border: 0;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #04d8e9, #155cff 42%, #9e27ed 72%, #ed2ec5);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.careers-page.careers-reference .careers-ref-contact-form .contact-submit:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .careers-page.careers-reference .careers-ref-contact-form .contact-design-form {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

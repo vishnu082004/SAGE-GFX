@@ -12,6 +12,8 @@
 .contact-body-guide h2 { margin: 0; color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.045em; }
 .contact-body-guide h2 span { background: linear-gradient(100deg, #1eb9ff, #6853ff 55%, #e43aca); background-clip: text; -webkit-background-clip: text; color: transparent; }
 .contact-body-guide-intro { max-width: 680px; margin: 16px auto 36px; color: #c4cee2; font-size: clamp(.94rem, 1.4vw, 1.08rem); line-height: 1.7; }
+.contact-body-guide-intro p { margin: 0; }
+.contact-body-guide-intro p + p { margin-top: 12px; }
 .contact-body-guide-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 25px; text-align: left; }
 .contact-body-guide-card { position: relative; display: flex; min-width: 0; min-height: 280px; flex-direction: column; align-items: flex-start; padding: 27px 24px 25px; overflow: hidden; border: 1px solid rgba(112, 143, 203, .27); border-radius: 21px; background: linear-gradient(145deg, rgba(17, 26, 53, .92), rgba(8, 14, 32, .96)); color: #fff; text-decoration: none; box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 15px 38px rgba(0, 0, 0, .16); transition: transform .25s, border-color .25s, box-shadow .25s; }
 .contact-body-guide-card:not(:last-child)::after { position: absolute; top: 50%; right: -20px; z-index: 2; content: '→'; color: #e34bdd; font-size: 1.2rem; transform: translate(50%, -50%); }

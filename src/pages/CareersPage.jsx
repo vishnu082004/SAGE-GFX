@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { FiArrowRight, FiBarChart2, FiCode, FiPenTool, FiSearch } from 'react-icons/fi'
+import { FiArrowRight, FiBarChart2, FiCode, FiLink, FiMail, FiMessageSquare, FiPenTool, FiPhone, FiSearch, FiSend, FiUser } from 'react-icons/fi'
+import { contactEmail, submitContactForm } from '../data/contactInfo'
 import seoImage from '../assets/images/seo 1.webp'
 import smmImage from '../assets/images/carerr 3.webp'
 import websiteImage from '../assets/images/carrer 3.webp'
@@ -29,6 +30,7 @@ const hiringSteps = [
 function CareerApplicationForm({ job }) {
   const [status, setStatus] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitFailed, setSubmitFailed] = useState(false)
 
   async function submitApplication(event) {
     event.preventDefault()
@@ -36,39 +38,41 @@ function CareerApplicationForm({ job }) {
 
     const form = event.currentTarget
     setIsSubmitting(true)
+    setSubmitFailed(false)
     setStatus('Sending your application…')
     const fields = Object.fromEntries(new FormData(form).entries())
 
     try {
-      const response = await fetch('/api/careers', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(fields),
+      await submitContactForm({
+        ...fields,
+        _subject: `Career application: ${fields.position}`,
+        _replyto: fields.email,
+        _template: 'table',
       })
-      const result = await response.json()
-      if (!response.ok || !result.success) throw new Error(result.message || 'We could not send your application. Please try again.')
       setStatus('Thank you! Your application was sent successfully. We’ll be in touch soon.')
       form.reset()
     } catch (error) {
-      setStatus(error.message || 'We could not send your application. Please try again.')
+      setSubmitFailed(true)
+      const reason = error.message && error.message !== 'Failed to fetch' ? ` (${error.message})` : ''
+      setStatus(`We couldn’t send your application right now${reason}. Please email ${contactEmail}.`)
     } finally {
       setIsSubmitting(false)
     }
   }
 
-  return <form className="careers-ref-form" onSubmit={submitApplication}>
+  return <form className="careers-ref-form careers-ref-contact-form" onSubmit={submitApplication}>
     <input type="hidden" name="department" value={job.department} />
     <div className="careers-ref-form-intro"><span className="careers-ref-form-mark"><job.Icon aria-hidden="true" /></span><div><span>APPLICATION FORM</span><strong>{job.title}</strong></div></div>
-    <div className="careers-ref-form-fields">
-      <label className="careers-ref-field"><span>Full name <i>*</i></span><input name="name" placeholder="Your name" autoComplete="name" required /></label>
-      <label className="careers-ref-field"><span>Email address <i>*</i></span><input name="email" type="email" placeholder="you@example.com" autoComplete="email" required /></label>
-      <label className="careers-ref-field"><span>Phone number <i>*</i></span><input name="phone" type="tel" placeholder="Your phone number" autoComplete="tel" required /></label>
-      <label className="careers-ref-field"><span>Portfolio or LinkedIn <i>*</i></span><input name="portfolio" type="url" placeholder="https://" required /></label>
-      <label className="careers-ref-field"><span>Role <i>*</i></span><select name="position" defaultValue={job.role} required><option value={job.role}>{job.title}</option></select></label>
+    <div className="careers-ref-form-fields contact-design-form">
+      <label className="contact-field"><FiUser aria-hidden="true" /><span className="sr-only">Full name</span><input name="name" placeholder="Full Name *" autoComplete="name" required /></label>
+      <label className="contact-field"><FiMail aria-hidden="true" /><span className="sr-only">Email address</span><input name="email" type="email" placeholder="Email Address *" autoComplete="email" required /></label>
+      <label className="contact-field"><FiPhone aria-hidden="true" /><span className="sr-only">Phone number</span><input name="phone" type="tel" placeholder="Phone Number *" autoComplete="tel" required /></label>
+      <label className="contact-field"><FiLink aria-hidden="true" /><span className="sr-only">Portfolio or LinkedIn URL</span><input name="portfolio" type="url" placeholder="Portfolio or LinkedIn URL *" required /></label>
+      <label className="contact-field careers-ref-role-field"><job.Icon aria-hidden="true" /><span className="sr-only">Role</span><select name="position" defaultValue={job.role} required><option value={job.role}>{job.title}</option></select></label>
     </div>
-    <label className="careers-ref-field careers-ref-message"><span>Note to the hiring team <small>Optional</small></span><textarea name="message" rows="3" placeholder="Tell us briefly why this role interests you." /></label>
-    <button className="careers-ref-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending…' : 'Submit application'} {!isSubmitting && <FiArrowRight aria-hidden="true" />}</button>
-    <p className={`careers-ref-status${status.startsWith('Thank you!') ? ' is-success' : ''}`} role="status" aria-live="polite">{status}</p>
+    <label className="contact-field contact-message-field"><FiMessageSquare aria-hidden="true" /><span className="sr-only">Note to the hiring team</span><textarea name="message" rows="3" placeholder="Note to the hiring team (optional)" /></label>
+    <button className="contact-submit careers-ref-submit" type="submit" disabled={isSubmitting}><FiSend aria-hidden="true" />{isSubmitting ? 'Sending…' : 'Submit application'} {!isSubmitting && <FiArrowRight aria-hidden="true" />}</button>
+    <p className={`careers-ref-status${status.startsWith('Thank you!') ? ' is-success' : ''}${submitFailed ? ' is-error' : ''}`} role="status" aria-live="polite">{status}</p>
   </form>
 }
 function CareerTitle({ job }) {

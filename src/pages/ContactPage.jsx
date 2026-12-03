@@ -44,8 +44,11 @@ function ContactPage() {
 
       <section className="contact-body-guide" aria-labelledby="contact-body-title">
         <div className="contact-body-guide-inner">
-          <h2 id="contact-body-title">Four ways to <span>reach us</span></h2>
-          <p className="contact-body-guide-intro">Tell us about your goals. Our team will help you find the right digital marketing, design, or development support.</p>
+          <h2 id="contact-body-title">Let&apos;s Build Your Digital Growth Together</h2>
+          <div className="contact-body-guide-intro">
+            <p>Looking for the right digital marketing partner for your business? Get in touch with Sage GFX. Our team is here to understand your goals and help you find the right solutions for your online growth.</p>
+            <p>Whether you need SEO, Google Ads, social media marketing, website development or creative design services, we&apos;re ready to discuss your requirements and help you take the next step.</p>
+          </div>
           <div className="contact-body-layout">
           <div className="contact-body-guide-grid">
             {contactCards.map(({ title, value, detail, href }) => <a className="contact-body-guide-card contact-simple-card" href={href} key={title} target={title === 'Address' || title === 'WhatsApp' ? '_blank' : undefined} rel={title === 'Address' || title === 'WhatsApp' ? 'noreferrer' : undefined}>
