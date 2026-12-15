@@ -1,0 +1,20 @@
+Options -MultiViews
+RewriteEngine On
+
+# Serve the matching Vite HTML entry for each top-level page when deployed
+# to Apache-based static hosting. Keep the browser URL clean for React Router.
+RewriteRule ^about/?$ about.html [END]
+RewriteRule ^about-us/?$ about.html [END]
+RewriteRule ^services/?$ services.html [END]
+RewriteRule ^(our-projects|portfolio)/?$ projects.html [END]
+RewriteRule ^case-studies/?$ case-studies.html [END]
+RewriteRule ^careers/?$ careers.html [END]
+RewriteRule ^blog/?$ blog.html [END]
+RewriteRule ^(contact|contact-us)/?$ contact.html [END]
+
+# Preserve static files and let the React app handle nested routes such as
+# service details and individual blog articles.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [END]
+RewriteRule ^ index.html [END]

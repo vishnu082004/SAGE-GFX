@@ -1,6 +1,6 @@
 import ServicesCatalog from '../components/ServicesCatalog'
 import { Link } from 'react-router-dom'
-import servicesHeroImage from '../assets/images/service image.webp'
+import servicesHeroImage from '../assets/images/service image.png'
 
 function ServicesPage() {
   return (

@@ -37,7 +37,7 @@ function ContactPage() {
       <div className="contact-design-glow" aria-hidden="true" />
       <section className="contact-design-hero" aria-labelledby="contact-title">
         <div className="contact-hero-copy">
-          <h3 id="contact-title">Contact</h3>
+          <h1 id="contact-title">Contact</h1>
           <p className="contact-breadcrumb-trail"><a href="/">Home</a><FiArrowRight aria-hidden="true"/><span className="contact-breadcrumb-current">Contact</span></p>
         </div>
       </section>

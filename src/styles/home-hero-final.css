@@ -50,7 +50,7 @@
     height: 100% !important;
     min-height: 0 !important;
     margin: 0 !important;
-    padding: 25px clamp(12px, 1.2vw, 24px) 25px clamp(32px, 13vw, 250px) !important;
+    padding: 25px clamp(12px, 1.2vw, 24px) 25px clamp(32px, 10.7vw, 205px) !important;
 
     box-sizing: border-box !important;
   }
@@ -84,10 +84,13 @@
 
     margin: 0 !important;
 
-    font-size: clamp(40px, 3.35vw, 64px) !important;
-    line-height: 1.08 !important;
+    line-height: 1.14 !important;
     letter-spacing: -.045em !important;
     font-weight: 800 !important;
+  }
+
+  .home-page .sage-hero h1 .sage-hero-heading-line {
+    padding-bottom: .1em !important;
   }
 
   /* Description */
@@ -222,12 +225,39 @@
 }
 
 @media (min-width: 1201px) {
+  #root .home-page .sage-hero-copy {
+    max-width: 820px !important;
+    overflow: visible !important;
+  }
+
+  #root .home-page .sage-hero h1 {
+    max-width: 820px !important;
+    overflow: visible !important;
+  }
+
+  #root .home-page .sage-hero h1 .sage-hero-heading-line {
+    white-space: nowrap !important;
+  }
+}
+
+#root .home-page .sage-hero-copy {
+  margin-left: clamp(-20px, -1.5vw, -8px) !important;
+}
+
+@media (min-width: 1201px) {
   .home-page .sage-hero-boy-wrap video {
     filter: brightness(2.2) saturate(1.18) contrast(1.05) !important;
   }
 
   .home-page .sage-hero-boy-wrap::after {
     background: linear-gradient(90deg, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .56) 12%, rgba(0, 0, 0, .24) 31%, transparent 56%) !important;
+  }
+}
+
+/* Give the desktop hero video a little more breathing room from the copy. */
+@media (min-width: 761px) {
+  .home-page .sage-hero-boy-wrap video {
+    translate: clamp(8px, 1vw, 16px) 0 !important;
   }
 }
 
@@ -251,8 +281,7 @@
   }
 
   .home-page .sage-hero h1 {
-    font-size: clamp(36px, 3.55vw, 43px) !important;
-    line-height: 1.06 !important;
+    line-height: 1.12 !important;
   }
 
   .home-page .sage-hero-description {

@@ -2,8 +2,8 @@ import Principles from '../components/Principles'
 import { Link } from 'react-router-dom'
 import { FiArrowRight, FiCheckCircle } from 'react-icons/fi'
 import AboutTeam from '../components/AboutTeam'
+import AboutClosing from '../components/AboutClosing'
 import aboutMarketingArtwork from '../assets/images/about image 2.webp'
-import '../styles/about-page-refresh.css'
 
 function AboutPage() {
   return (
@@ -24,7 +24,7 @@ function AboutPage() {
             <li><b>04</b><span>Web Design &amp; Development<small>Modern. Fast. Responsive.</small></span></li>
           </ul> */}
           <div className="about-hero-stage">
-            <img className="about-hero-photo" src="/images/sage-about-marketing.webp" alt="" fetchPriority="high" />
+            <img className="about-hero-photo" src={aboutMarketingArtwork} alt="" fetchPriority="high" />
           </div>
         </div>
       </section>
@@ -48,16 +48,7 @@ function AboutPage() {
 
       <AboutTeam />
       <Principles variant="about" />
-      <section className="about-closing" aria-labelledby="about-closing-title">
-        <div className="about-closing__copy">
-          <h2 className="about-closing__title" id="about-closing-title">Start Your Next Level of <span>Growth With Us</span></h2>
-          <p className="about-closing__description">Every company has its own story, unique challenge, and vision. At Sage GFX, we combine creativity, strategy, and technology to take your visions into success.</p>
-          <div className="about-closing__actions">
-            <Link to="/contact" className="about-closing__button about-closing__button--primary">Talk to our team <FiArrowRight aria-hidden="true" /></Link>
-            <Link to="/case-studies" className="about-closing__button about-closing__button--secondary">See our results</Link>
-          </div>
-        </div>
-      </section>
+      <AboutClosing />
     </div>
   )
 }

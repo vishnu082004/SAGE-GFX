@@ -21,7 +21,7 @@ const FloatingAboutArtwork = memo(function FloatingAboutArtwork({ reduceMotion }
   const inView = useInView(artRef, { margin: '100px' })
   return <motion.div ref={artRef} className="about-art about-art--floating about-page-image" aria-hidden="true" animate={{ y: !reduceMotion && inView ? [0, -5, 0] : 0 }} transition={{ duration: 8, repeat: !reduceMotion && inView ? Infinity : 0, ease: 'easeInOut' }}>
     <div className="about-floating-frame">
-      <img src="/images/sage-about-marketing.webp" alt="" />
+      <img src={aboutMarketingArtwork} alt="" />
       <div className="about-floating-shade" />
       <span className="about-floating-caption"><i /> STRATEGY / DESIGN / DIGITAL</span>
     </div>
@@ -56,11 +56,11 @@ function About({ pageVersion = false }) {
     return <section id="about" className="about about--home about--home-redesign">
       <div className="container about-container">
         <p className="eyebrow"><span />ABOUT US<span /></p>
+        <h2 className="section-heading about-statement">
+          A Strategic Digital Marketing <span>Partner for Growing Businesses.</span>
+        </h2>
         <div className="about-home-layout">
           <div className="about-home-copy">
-            <h2 className="section-heading about-statement">
-              A Strategic Digital Marketing <span>Partner for Growing Businesses.</span>
-            </h2>
             <div className="about-text" id="about-description">
               <div className="about-text-scroll">
               <p>Sage GFX Digital Solutions is a digital marketing agency in Chennai helping businesses build a stronger online presence and turn digital opportunities into meaningful growth. We bring strategy, creativity and technology together to create marketing solutions that connect brands with the right audience.</p>

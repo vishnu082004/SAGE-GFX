@@ -64,9 +64,9 @@ function Hero({ onVideoReady }) {
         <div className="sage-hero-copy">
           {/* <p className="sage-hero-eyebrow">SAGE GFX <span aria-hidden="true" /> CHENNAI · STRATEGY / DESIGN / DIGITAL</p> */}
           <h1 id="home-heading">
-            <span className="sage-hero-heading-line">Grow Your Brand</span>
-            <span className="sage-hero-heading-line sage-hero-heading-accent">with a Results-Driven</span>
-            <span className="sage-hero-heading-line sage-hero-heading-accent">Digital Marketing</span>
+            <span className="sage-hero-heading-line">Grow Your Brand{' '}</span>
+            <span className="sage-hero-heading-line sage-hero-heading-accent">with a Results-Driven{' '}</span>
+            <span className="sage-hero-heading-line sage-hero-heading-accent">Digital Marketing{' '}</span>
             <span className="sage-hero-heading-line">Agency in Chennai.</span>
           </h1>
           <p className="sage-hero-description">Sage GFX Digital Solutions is a trusted digital marketing company in Chennai. We combine SEO, Google Ads, social media marketing, content, and web solutions to strengthen your online presence, reach the right audience, and drive long-term business growth.</p>

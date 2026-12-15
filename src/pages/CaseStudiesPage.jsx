@@ -84,7 +84,7 @@ function CaseStudiesPage() {
     <main className="wea-case-study">
       <section className="case-studies-page-hero" aria-labelledby="case-studies-page-title">
         <div className="wea-container">
-          <h2 id="case-studies-page-title" className="page-hero-title"><span className="case-studies-clinic-title">Dr. M. Kolappa Pillai Siddha Clinic</span><span className="gradient-text"> - Local SEO Success</span></h2>
+          <h1 id="case-studies-page-title" className="page-hero-title"><span className="case-studies-clinic-title">Dr. M. Kolappa Pillai Siddha Clinic</span><span className="gradient-text"> - Local SEO Success</span></h1>
           <p className="case-studies-page-subtitle">How we Work Dr. M. Kolappa Pillai Siddha Clinic&rsquo;s organic traffic and increased leads from 0 to 60+ calls in just 3 months.</p>
         </div>
       </section>
@@ -92,7 +92,7 @@ function CaseStudiesPage() {
         <div className="wea-container">
           <div className="wea-hero-main">
             <div className="wea-hero-copy">
-              <h1 id="wea-title"><span className="wea-hero-eyebrow">From Limited Online Presence to</span><span className="wea-hero-title-highlight">Improved Digital Visibility</span></h1>
+              <h2 id="wea-title"><span className="wea-hero-eyebrow">From Limited Online Presence to</span><span className="wea-hero-title-highlight">Improved Digital Visibility</span></h2>
               <p className="wea-hero-description">SEO and Local SEO marketing campaign that helped turn online visibility into actual patients for their practice.</p>
             </div>
           </div>

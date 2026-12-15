@@ -286,6 +286,248 @@
   }
 }
 
+@media (min-width: 1201px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: calc(100% - clamp(48px, 7vw, 128px)) !important;
+    margin-inline: auto !important;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: 0 !important;
+  }
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy,
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-seo-animated-heading,
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-seo-animated-paragraph {
+  text-align: left !important;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-seo-animated-heading,
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-seo-animated-paragraph {
+  margin-left: 0 !important;
+}
+
+/* Align the SMM hero copy with the navbar logo's left content edge. */
+@media (min-width: 1201px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: 0 !important;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1200px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: clamp(24px, 3.5vw, 42px) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: 0 !important;
+  }
+}
+
+/* Final SMM hero composition: original copy on the left, complete artwork on the right. */
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: auto !important;
+  min-height: clamp(620px, 72svh, 820px) !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 96px) 0 !important;
+  border-bottom: 1px solid rgba(91, 151, 220, .16);
+  background:
+    radial-gradient(ellipse at 78% 50%, rgba(16, 74, 187, .2), transparent 34%),
+    radial-gradient(ellipse at 94% 74%, rgba(112, 30, 190, .2), transparent 38%),
+    linear-gradient(112deg, #050817 0%, #07112c 58%, #100b2a 100%);
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(ellipse at 77% 50%, rgba(0, 165, 255, .16), transparent 38%);
+  content: "";
+  opacity: 1;
+  pointer-events: none;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+  position: relative;
+  z-index: 1;
+  inset: auto;
+  display: grid;
+  width: min(1440px, calc(100% - 64px)) !important;
+  max-width: 1440px;
+  height: auto;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 4vw, 64px);
+  margin: auto;
+  text-align: left;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+  position: relative;
+  inset: auto;
+  z-index: 2;
+  width: 100%;
+  max-width: 760px;
+  margin: 0;
+  transform: none;
+  text-align: left;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-eyebrow {
+  justify-content: flex-start;
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  color: #e5edf9;
+  font-size: clamp(.72rem, .9vw, .9rem);
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.6;
+  text-align: left;
+  white-space: normal;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+  width: 100%;
+  max-width: 760px !important;
+  margin: 0;
+  color: #f7f8fc;
+  font-size: clamp(2.8rem, 3.65vw, 3.75rem) !important;
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  text-align: left !important;
+  text-wrap: balance;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-line {
+  display: block;
+  white-space: normal;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-accent {
+  display: block;
+  margin-top: .12em;
+  background: linear-gradient(100deg, #20d8ee 0%, #4289ff 52%, #b84cf0 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  line-height: 1.1;
+  text-align: left;
+  white-space: normal;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary {
+  width: 100% !important;
+  max-width: 720px !important;
+  margin: clamp(18px, 2vw, 26px) 0 0 !important;
+  color: #d6deeb;
+  font-size: clamp(1rem, 1.2vw, 1.16rem) !important;
+  font-weight: 430;
+  line-height: 1.65;
+  text-align: left !important;
+  text-wrap: pretty;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  max-height: min(64svh, 620px);
+  align-items: center;
+  justify-content: center;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin: 0;
+  overflow: visible;
+  transform: none;
+  animation: none;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual img {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: 100%;
+  height: auto !important;
+  max-width: 100%;
+  max-height: min(70svh, 700px);
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 24px 48px rgba(0, 71, 200, .2));
+  mask-image: none;
+  -webkit-mask-image: none;
+  transform: none !important;
+  animation: none;
+}
+
+@media (min-width: 1600px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual img {
+    width: min(125%, 800px);
+    max-width: 800px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: min(100% - 48px, 1020px) !important;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    gap: 24px;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    font-size: clamp(2.45rem, 4vw, 3.2rem) !important;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary {
+    font-size: 1rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
+    min-height: 0 !important;
+    padding: 52px 0 44px !important;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: min(100% - 40px, 560px) !important;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    width: 100%;
+    max-width: none;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    max-width: none !important;
+    font-size: clamp(2.35rem, 8vw, 3.35rem) !important;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary {
+    max-width: none !important;
+    font-size: .98rem !important;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual {
+    width: min(100%, 480px);
+    max-height: none;
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: center;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual img {
+    width: 100%;
+    max-height: 62svh;
+  }
+}
+
 /* Match the centered, text-only case studies page hero. */
 .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
   min-height: clamp(390px, 52svh, 500px) !important;
@@ -572,6 +814,34 @@
   }
 }
 
+@media (max-width: 380px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 14px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1024px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 22px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1439px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 28px;
+  }
+}
+
 @media (max-width: 680px) {
   .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
     min-height: 0 !important;
@@ -580,7 +850,7 @@
 
   .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
     width: min(100% - 36px, 520px) !important;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
     gap: 8px;
   }
 
@@ -884,6 +1154,132 @@
   }
 }
 
+/* Final overrides keep the SMM desktop hero aligned with the supplied reference. */
+@media (min-width: 1201px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
+    min-height: 50svh !important;
+    height: 50svh;
+    padding: 24px 0 !important;
+    background-color: #030b20;
+    background-image:
+      radial-gradient(ellipse at 78% 54%, rgba(30, 51, 192, .28), transparent 43%),
+      radial-gradient(ellipse at 100% 100%, rgba(108, 0, 255, .22), transparent 42%),
+      linear-gradient(112deg, #020a19 5%, #03102e 61%, #09052c 100%);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm::before {
+    opacity: .7;
+    background-image: radial-gradient(circle, rgba(0, 169, 255, .62) 1px, transparent 1.6px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 76%, #000);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: min(1560px, calc(100% - 144px)) !important;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .9fr);
+    gap: clamp(26px, 3vw, 54px);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy { max-width: 950px; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-eyebrow {
+    margin-bottom: 25px;
+    font-size: clamp(.8rem, 1vw, 1rem);
+    letter-spacing: .19em;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    font-size: clamp(3.7rem, 4.65vw, 5.35rem) !important;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-accent {
+    margin-top: 12px;
+    background-image: linear-gradient(100deg, #13d0ee 0%, #347bff 55%, #ca37f5 100%);
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary {
+    max-width: 850px !important;
+    margin-top: 24px !important;
+    font-size: clamp(1.12rem, 1.3vw, 1.35rem) !important;
+    line-height: 1.48;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual { height: clamp(500px, 60svh, 650px); }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual img { height: clamp(500px, 60svh, 650px); }
+}
+
+@media (min-width: 681px) and (max-width: 1200px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    font-size: clamp(3rem, 6vw, 4.4rem) !important;
+  }
+}
+
+/* Match the social marketing hero to the supplied wide-screen reference. */
+@media (min-width: 1201px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
+    min-height: 70svh !important;
+    height: auto;
+    padding: 54px 0 !important;
+    background-color: #030b20;
+    background-image:
+      radial-gradient(ellipse at 78% 54%, rgba(30, 51, 192, .28), transparent 43%),
+      radial-gradient(ellipse at 100% 100%, rgba(108, 0, 255, .22), transparent 42%),
+      linear-gradient(112deg, #020a19 5%, #03102e 61%, #09052c 100%);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm::before {
+    opacity: .7;
+    background-image: radial-gradient(circle, rgba(0, 169, 255, .62) 1px, transparent 1.6px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 76%, #000);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: min(1560px, calc(100% - 144px)) !important;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .9fr);
+    gap: clamp(26px, 3vw, 54px);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    max-width: 950px;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-eyebrow {
+    margin-bottom: 25px;
+    font-size: clamp(.8rem, 1vw, 1rem);
+    letter-spacing: .19em;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    font-size: clamp(3.7rem, 4.65vw, 5.35rem) !important;
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-accent {
+    margin-top: 12px;
+    background-image: linear-gradient(100deg, #13d0ee 0%, #347bff 55%, #ca37f5 100%);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary {
+    max-width: 850px !important;
+    margin-top: 24px !important;
+    font-size: clamp(1.12rem, 1.3vw, 1.35rem) !important;
+    line-height: 1.48;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual {
+    height: clamp(500px, 60svh, 650px);
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual img {
+    height: clamp(500px, 60svh, 650px);
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1200px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    font-size: clamp(3rem, 6vw, 4.4rem) !important;
+  }
+}
+
 @media (min-width: 1201px) {
   .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
     height: 70svh;
@@ -940,5 +1336,295 @@
     font-size: clamp(.95rem, .95vw, 1.12rem) !important;
     line-height: 1.48;
     text-wrap: pretty;
+  }
+}
+
+/* Final desktop tuning for the supplied SMM hero reference. */
+@media (min-width: 1201px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm {
+    min-height: 70svh !important;
+    height: 70svh;
+    padding: 28px 0 !important;
+    background-color: #030b20;
+    background-image: linear-gradient(112deg, rgba(2, 10, 25, .17) 5%, rgba(3, 16, 46, .08) 61%, rgba(9, 5, 44, .12) 100%), url('../assets/images/851cc91e-7e01-42f7-b8e2-bce850ed0a94.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm::before {
+    opacity: .7;
+    background-image: radial-gradient(circle, rgba(0, 169, 255, .62) 1px, transparent 1.6px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(90deg, #000, transparent 34%, transparent 76%, #000);
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: min(1760px, calc(100% - 124px)) !important;
+    height: 100%;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .9fr);
+    gap: clamp(28px, 2.6vw, 48px);
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy { max-width: 950px; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-eyebrow { margin-bottom: 25px; font-size: clamp(.8rem, 1vw, 1rem); letter-spacing: .19em; white-space: nowrap; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title { width: max-content; max-width: none !important; font-size: clamp(3.2rem, 3.8vw, 4.5rem) !important; line-height: 1.02; letter-spacing: -.055em; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-line,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-accent { white-space: nowrap; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-break { display: block !important; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-accent { margin-top: 12px; background-image: linear-gradient(100deg, #13d0ee 0%, #347bff 55%, #ca37f5 100%); }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary { max-width: 1000px !important; margin-top: 24px !important; font-size: clamp(1.05rem, 1.2vw, 1.25rem) !important; line-height: 1.48; }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: 100%;
+    height: min(46svh, 480px);
+    transform: none;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual {
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1200px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title { font-size: clamp(3rem, 6vw, 4.4rem) !important; }
+}
+
+@media (max-width: 680px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    width: min(520px, calc(100% - 36px)) !important;
+    margin-inline: auto;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    text-align: left;
+    box-sizing: border-box;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-eyebrow {
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy .service-detail-smm-title {
+    width: 100%;
+    max-width: none !important;
+    text-align: left !important;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-line,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-title-accent {
+    white-space: normal;
+    text-align: left;
+  }
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-summary {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto !important;
+    text-align: left !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Mirror tablet and compact-phone navbar padding overrides exactly. */
+@media (min-width: 761px) and (max-width: 900px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1024px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 22px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1439px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 380px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 14px;
+  }
+}
+
+/* Slightly offset SMM hero text to the right from the logo alignment line. */
+@media (min-width: 1201px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: clamp(44px, 3vw, 58px) !important;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1200px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: calc(clamp(24px, 3.5vw, 42px) + 44px) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: 24px !important;
+    width: calc(100% - 24px) !important;
+  }
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-seo-heading-eyebrow {
+  position: relative;
+  left: calc(0px - clamp(44px, 3vw, 58px));
+  width: fit-content;
+  max-width: 100vw;
+  margin-top: 0;
+  margin-bottom: clamp(12px, 1.5vw, 22px);
+  color: #9ddce9;
+  font-size: clamp(.62rem, .78vw, .78rem);
+  font-weight: 650;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+@media (min-width: 681px) and (max-width: 1200px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-seo-heading-eyebrow {
+    left: calc(0px - (clamp(24px, 3.5vw, 42px) + 44px));
+  }
+}
+
+@media (max-width: 680px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-seo-heading-eyebrow {
+    left: -24px;
+    font-size: .58rem;
+    letter-spacing: .12em;
+  }
+}
+
+/* Match the service hero content inset to the navbar logo inset. */
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner {
+  box-sizing: border-box;
+  width: min(100%, 1390px);
+  margin-inline: auto;
+  padding-inline: clamp(22px, 5vw, 78px);
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+  box-sizing: border-box;
+  inset: 0 auto 0 50%;
+  width: min(100%, 1390px) !important;
+  height: 100%;
+  margin: 0;
+  padding-inline: clamp(22px, 5vw, 78px);
+  transform: translateX(-50%);
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+  left: 0 !important;
+  margin-left: 0 !important;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-seo-heading-eyebrow {
+  left: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner {
+    padding-inline: 20px;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    inset: 0;
+    width: 100% !important;
+    padding-inline: 20px;
+    transform: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    max-width: none !important;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-smm-copy {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner { padding-inline: 24px; }
+}
+@media (min-width: 901px) and (max-width: 1024px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner { padding-inline: 22px; }
+}
+@media (min-width: 1025px) and (max-width: 1439px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner { padding-inline: 28px; }
+}
+@media (max-width: 380px) {
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner { padding-inline: 14px; }
+}
+
+/* Keep every service detail hero aligned with the navbar logo inset. */
+.service-detail-page.service-detail-structured .service-detail-hero {
+  padding-inline: 0;
+}
+
+.service-detail-page.service-detail-structured .service-detail-hero .service-detail-hero-inner {
+  box-sizing: border-box;
+  width: min(100%, 1390px);
+  padding-inline: clamp(22px, 5vw, 78px);
+}
+
+@media (max-width: 900px) {
+  .service-detail-page.service-detail-structured .service-detail-hero .service-detail-hero-inner {
+    width: 100%;
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-detail-page.service-detail-structured .service-detail-hero .service-detail-hero-inner {
+    padding-inline: 17px;
+  }
+
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--seo .service-detail-hero-inner,
+  .service-detail-page.service-detail-structured .service-detail-hero.service-detail-hero--smm .service-detail-hero-inner {
+    padding-inline: 17px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero .service-detail-hero-inner {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1024px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero .service-detail-hero-inner {
+    padding-inline: 22px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1439px) and (any-pointer: coarse) {
+  .service-detail-page.service-detail-structured .service-detail-hero .service-detail-hero-inner {
+    padding-inline: 28px;
   }
 }

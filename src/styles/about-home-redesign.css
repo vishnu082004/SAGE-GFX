@@ -1263,3 +1263,41 @@
 .about--home-redesign .about-founder-details em {
   justify-self: start;
 }
+
+/* Use the shared About illustration without cropping any of its artwork. */
+.about--home-redesign .about-home-visual {
+  aspect-ratio: 3 / 2;
+}
+
+.about--home-redesign .about-home-visual img {
+  object-fit: contain;
+  object-position: center;
+  filter: none;
+}
+
+.about--home-redesign .about-home-visual:hover img {
+  filter: none;
+}
+
+/* Center the About headline above the balanced two-column content. */
+.about--home-redesign > .about-container > .about-statement {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto clamp(30px, 3.5vw, 46px);
+  text-align: center;
+}
+
+.about--home-redesign > .about-container > .eyebrow {
+  margin-bottom: 18px;
+}
+
+.about--home-redesign .about-home-copy,
+.about--home-redesign .about-text {
+  text-align: left;
+}
+
+@media (max-width: 520px) {
+  .about--home-redesign > .about-container > .about-statement {
+    margin-bottom: 26px;
+  }
+}

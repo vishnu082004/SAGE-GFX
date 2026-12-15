@@ -2140,34 +2140,9 @@
 @media (max-width: 760px) {
 }
 
-/* Use Manrope for a crisp, compact headline and leave room for the final glyph. */
-.home-page .sage-hero h1 {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  letter-spacing: -.06em;
-  line-height: 1.04;
-  overflow: visible;
-  padding-inline-end: .1em;
-  padding-block-end: .08em;
-}
-
-.home-page .sage-hero h1 .sage-hero-heading-line {
-  line-height: 1.08;
-}
-
 .home-page .hero-inquiry-head h2 {
   line-height: 1.14;
   overflow: visible;
   padding-block-end: .08em;
 }
 
-/* Leave room below each display line for lowercase descenders such as g. */
-.home-page .sage-hero h1 {
-  overflow: visible;
-  line-height: 1.08;
-  padding-block-end: .1em;
-}
-.home-page .sage-hero h1 .sage-hero-heading-line {
-  line-height: 1.08;
-  padding-block-end: .12em;
-}

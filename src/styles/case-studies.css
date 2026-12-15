@@ -615,9 +615,9 @@
 .wea-case-study .wea-hero-main{display:block;min-height:0}
 .wea-case-study .wea-hero-copy{display:block;width:100%;max-width:none;margin:0;padding:0;text-align:center}
 .wea-case-study .wea-hero-copy>.wea-eyebrow{justify-content:center;margin:0 0 24px}
-.wea-case-study .wea-hero-copy h1{display:flex;width:100%;max-width:100%;flex-direction:column;align-items:center;gap:clamp(10px,1.4vw,22px);margin:0;font-size:clamp(1.25rem,3.6vw,3.3rem);line-height:1.2;letter-spacing:-.055em;text-align:center;transform:none}
-.wea-case-study .wea-hero-copy h1 .wea-hero-eyebrow{display:block;background:none;color:#fff;font-size:1em;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-transform:none;white-space:nowrap}
-.wea-case-study .wea-hero-copy h1 .wea-hero-title-highlight{display:block;max-width:100%;padding-bottom:.08em;background:linear-gradient(100deg,#31d8ed 0%,#688cff 52%,#c43cf4 100%);background-clip:text;-webkit-background-clip:text;color:transparent;white-space:nowrap}
+.wea-case-study .wea-hero-copy :is(h1, h2){display:flex;width:100%;max-width:100%;flex-direction:column;align-items:center;gap:clamp(4px,.5vw,8px);margin:0;text-align:center;transform:none}
+.wea-case-study .wea-hero-copy :is(h1, h2) .wea-hero-eyebrow{display:block;background:none;color:#fff;font-size:1em;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-transform:none;white-space:nowrap}
+.wea-case-study .wea-hero-copy :is(h1, h2) .wea-hero-title-highlight{display:block;max-width:100%;padding-bottom:.08em;background:linear-gradient(100deg,#31d8ed 0%,#688cff 52%,#c43cf4 100%);background-clip:text;-webkit-background-clip:text;color:transparent;white-space:nowrap}
 .wea-case-study .wea-hero-description{max-width:1100px;margin:24px auto 0;text-align:center}
 .wea-case-study .wea-milestones{gap:clamp(18px,1.6vw,34px);margin-top:42px}
 .wea-case-study .wea-milestone{min-height:220px;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:20px clamp(22px,2vw,38px) 16px;border:1px solid transparent;border-radius:24px;background:linear-gradient(145deg,rgba(9,23,42,.97),rgba(4,12,27,.98)) padding-box,linear-gradient(135deg,#28d7f4 0%,#387dff 55%,#a62bed 100%) border-box}
@@ -634,8 +634,8 @@
   .wea-case-study .wea-hero .wea-container{width:calc(100% - 32px)}
   .wea-case-study .wea-hero-copy>.wea-eyebrow{gap:10px;margin-bottom:18px;font-size:.66rem;letter-spacing:.14em}
   .wea-case-study .wea-hero-copy>.wea-eyebrow>span{width:28px}
-  .wea-case-study .wea-hero-copy h1{font-size:clamp(1rem,4.5vw,1.9rem);line-height:1.2;gap:12px}
-  .wea-case-study .wea-hero-copy h1 .wea-hero-eyebrow{font-size:1em;letter-spacing:inherit}
+  .wea-case-study .wea-hero-copy :is(h1, h2){gap:4px}
+  .wea-case-study .wea-hero-copy :is(h1, h2) .wea-hero-eyebrow{font-size:1em;letter-spacing:inherit}
   .wea-case-study .wea-hero-description{margin-top:16px;font-size:.95rem}
   .wea-case-study .wea-milestones{grid-template-columns:1fr;gap:14px;margin-top:28px}
   .wea-case-study .wea-milestone{min-height:0;padding:24px;border-radius:20px}
@@ -706,22 +706,20 @@
 
 /* Keep the opening headline prominent on phones while letting both lines wrap. */
 @media (max-width: 700px) {
-  .wea-case-study .wea-hero-copy h1 {
-    font-size: clamp(1.9rem, 8.2vw, 2.75rem);
-    line-height: 1.08;
-    gap: 8px;
+  .wea-case-study .wea-hero-copy :is(h1, h2) {
+    gap: 4px;
     text-wrap: balance;
   }
 
-  .wea-case-study .wea-hero-copy h1 .wea-hero-eyebrow,
-  .wea-case-study .wea-hero-copy h1 .wea-hero-title-highlight {
+  .wea-case-study .wea-hero-copy :is(h1, h2) .wea-hero-eyebrow,
+  .wea-case-study .wea-hero-copy :is(h1, h2) .wea-hero-title-highlight {
     width: 100%;
     max-width: 100%;
     white-space: normal;
     text-wrap: balance;
   }
 
-  .wea-case-study .wea-hero-copy h1 .wea-hero-eyebrow {
+  .wea-case-study .wea-hero-copy :is(h1, h2) .wea-hero-eyebrow {
     font-size: 1em !important;
     font-weight: inherit !important;
     line-height: inherit !important;
